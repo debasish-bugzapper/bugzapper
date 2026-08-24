@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BugZapper Pro — Global Code Security Suite</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Login Screen Modal -->
+    <div id="login-screen" class="login-overlay">
+        <div class="login-card">
+            <h2>⚡ BugZapper Pro</h2>
+            <p>Enter your details to join the global arena</p>
+            <div class="form-group">
+                <input type="text" id="user-name" placeholder="Full Name">
+            </div>
+            <div class="form-group">
+                <input type="tel" id="user-mobile" placeholder="Mobile Number">
+            </div>
+            <div class="form-group">
+                <input type="email" id="user-email" placeholder="Email ID">
+            </div>
+            <button id="get-otp-btn" class="primary-btn">Get Secure OTP</button>
+            
+            <div id="otp-section" class="otp-section hidden">
+                <input type="text" id="otp-input" placeholder="Enter OTP (e.g. 1234)">
+                <button id="verify-otp-btn" class="primary-btn">Verify & Launch</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div class="zapper-container">
+        <header class="header">
+            <div class="logo">
+                <span class="lightning-icon">⚡</span>
+                <h1>Bug<span>Zapper</span> <small>PRO</small></h1>
+            </div>
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <span id="user-profile-display" class="label" style="color: var(--electric-violet);">User</span>
+                </div>
+                <div class="stat-item">
+                    <span class="label">Streak:</span>
+                    <span id="streak-count" class="value">0 🔥</span>
+                </div>
+                <div class="stat-item">
+                    <span class="label">Bugs:</span>
+                    <span id="bugs-count" class="value">0</span>
+                </div>
+                <button id="leaderboard-btn" class="secondary-btn">🏆 Rank</button>
+            </div>
+        </header>
+
+        <div class="editor-wrapper">
+            <pre id="backdrop" aria-hidden="true"><code id="highlighted-code"></code></pre>
+            <textarea id="code-input" spellcheck="false" placeholder="Type or paste code here to zap bugs..."></textarea>
+            <div id="overlay-layer"></div>
+        </div>
+
+        <footer class="footer">
+            <p>Global Security Mode Active • Real-time AI Bracket Analyzer</p>
+        </footer>
+    </div>
+
+    <!-- Leaderboard Modal -->
+    <div id="leaderboard-modal" class="login-overlay hidden">
+        <div class="login-card leaderboard-card">
+            <h2>🏆 Global Leaderboard</h2>
+            <div class="leaderboard-list">
+                <div class="rank-item"><span>1. Alex_Code</span> <span class="score">420 pts 🔥</span></div>
+                <div class="rank-item"><span>2. CyberNinja</span> <span class="score">385 pts 🔥</span></div>
+                <div class="rank-item"><span>3. DevGuru</span> <span class="score">310 pts 🔥</span></div>
+                <div class="rank-item current-user-rank"><span id="lb-user-name">You</span> <span id="lb-user-score" class="score">0 pts 🔥</span></div>
+            </div>
+            <button id="close-lb-btn" class="primary-btn">Back to Editor</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
